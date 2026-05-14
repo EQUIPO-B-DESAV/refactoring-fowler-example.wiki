@@ -1,0 +1,7 @@
+# ¿Cómo has utilizado en la práctica tus conocimientos de defectos de diseño?
+
+El punto de partida del ejercicio era un método `Customer.statement()` que presentaba un caso claro de Long Method, un code smell del catálogo de Fowler, agravado además por la presencia de un Switch Statement que dependía del tipo de película y por Feature Envy, ya que `Customer` consultaba constantemente atributos y comportamiento que en realidad pertenecían a `Rental` y a `Movie`. Identificar estos defectos guió todo el proceso de refactorización, puesto que cada smell sugiere un conjunto concreto de refactorizaciones asociadas según la tabla del anexo. Sobre el Long Method aplicamos Extract Method para separar el cálculo del importe y el cálculo de los puntos de fidelidad en métodos independientes, y sobre el Feature Envy aplicamos Move Method para trasladar `getCharge()` a `Rental` y `getFrequentRenterPoints()` a `Movie`, dejando que cada clase asuma la responsabilidad de la información que posee. Una vez con el código limpio, añadir `htmlStatement()` para cumplir la issue #1 fue una operación de bajo riesgo, porque la lógica de negocio ya estaba aislada y solo había que reutilizarla con un formato de salida distinto, evitando así el Duplicated Code que habría supuesto la solución de copy and paste descartada en el enunciado.
+
+---
+
+[← Volver al inicio](Home)
