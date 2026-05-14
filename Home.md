@@ -14,6 +14,11 @@ Esta práctica aborda la refactorización del sistema de un videoclub propuesto 
 - [Sandro Martín Rubio](https://github.com/sandromartin) ([smr1012@alu.ubu.es](mailto:smr1012@alu.ubu.es))
 - [Rodrigo Solbes Davalos](https://github.com/rsolbes) ([rsd1015@alu.ubu.es](mailto:rsd1015@alu.ubu.es))
 
+## Issues abordadas
+
+- **Issue #1**: Generación del informe de alquiler en formato HTML. Se añadió el método `htmlStatement()` reutilizando la lógica de negocio ya extraída por refactorizaciones previas.
+- **Issue #2**: Clasificación de películas mediante la refactorización Replace Type Code with State/Strategy. Se introdujo la jerarquía `MoviePrice` con las subclases `RegularPrice`, `NewReleasePrice` y `ChildrenPrice`, eliminando el switch statement original y permitiendo que cada tipo de película encapsule su propia lógica de cálculo de importe y puntos de fidelidad.
+
 ## Preguntas de reflexión
 
 1. [[Defectos de diseño]]
